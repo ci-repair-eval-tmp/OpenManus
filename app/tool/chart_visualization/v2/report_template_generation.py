@@ -6,7 +6,6 @@ from app.config import config
 from app.tool.chart_visualization.python_execute import NormalPythonExecute
 
 
-
 class ReportTemplateGeneration(NormalPythonExecute):
     """A tool for generating the report template in users' local file system"""
 
@@ -78,5 +77,10 @@ Examples:
         },
         "required": ["report_template_description", "code"],
     }
-    async def execute(self, code: str, report_template_description: str | None = None, timeout=5):
+    async def execute(
+        self,
+        code: str,
+        report_template_description: str | None = None,
+        timeout=5,
+    ):
         return await super().execute(code, timeout)

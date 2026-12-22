@@ -1,13 +1,21 @@
-import sys
 import asyncio
 import json
 import os
-print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+import sys
+
+print(
+    os.path.dirname(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    )
+)
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    )
+)
 
 from typing import Any, Hashable
 
-import pandas as pd
 from pydantic import Field, model_validator
 
 from app.config import config
@@ -41,8 +49,8 @@ Contains chart insights data in format:
                 "description": "Visualization output format selection",
                 "default": "html",
                 "enum": [
-                    "png",    # Static image format
-                    "html"    # Interactive web format (recommended)
+                    "png",  # Static image format
+                    "html",  # Interactive web format (recommended)
                 ],
             },
         },
@@ -59,9 +67,9 @@ Contains chart insights data in format:
 
     def load_chart_with_css(self, chart_path):
         # 读取 HTML 文件
-        with open(chart_path, 'r', encoding='utf-8') as f:
+        with open(chart_path, "r", encoding="utf-8") as f:
             html_content = f.read()
-        html_content = html_content.replace('`', "'")
+        html_content = html_content.replace("`", "'")
 
         # 在 <head> 里插入 CSS
         css = """
@@ -85,7 +93,7 @@ Contains chart insights data in format:
         else:
             html_content = css + html_content
 
-        with open(chart_path, 'w', encoding='utf-8') as f:
+        with open(chart_path, "w", encoding="utf-8") as f:
             f.write(html_content)
 
     def get_file_path(
@@ -102,27 +110,30 @@ Contains chart insights data in format:
                 os.path.join(f"{directory or config.workspace_root}", item[path_str])
             ):
                 res.append(
-                    os.path.join(
-                        f"{directory or config.workspace_root}", item[path_str]
-                    )
+                    os.path.join(f"{directory or config.workspace_root}", item[path_str])
                 )
             else:
                 raise Exception(f"No such file or directory: {item[path_str]}")
         return res
 
     async def add_insights(
-        self, json_info: list[dict[str, str]], output_type: str
+        self,
+        json_info: list[dict[str, str]],
+        output_type: str,
     ) -> str:
         data_list = []
         chart_file_path = self.get_file_path(
-            json_info, "chartPath", os.path.join(config.workspace_root, "visualization")
+            json_info,
+            "chartPath",
+            os.path.join(config.workspace_root, "visualization"),
         )
         for index, item in enumerate(json_info):
             if "insights_id" in item:
                 data_list.append(
                     {
                         "file_name": os.path.basename(chart_file_path[index]).replace(
-                            f".{output_type}", ""
+                            f".{output_type}",
+                            "",
                         ),
                         "insights_id": item["insights_id"],
                     }
