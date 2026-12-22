@@ -1,9 +1,15 @@
 import asyncio
 import os
 import sys
-print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-from app.agent.data_analysis import DataAnalysis
+
+base_dir = os.path.abspath(__file__)
+for _ in range(5):
+    base_dir = os.path.dirname(base_dir)
+
+print(base_dir)
+sys.path.append(base_dir)
+
+from app.agent.data_analysis import DataAnalysis  # isort: skip
 
 
 # from app.agent.manus import Manus
@@ -12,6 +18,7 @@ from app.agent.data_analysis import DataAnalysis
 async def main():
     agent = DataAnalysis()
     # agent = Manus()
+    # fmt: off
     await agent.run(
 #         """Requirement:
 # 1. Analyze the following data and generate a graphical data report in HTML format. The final product should be a data report.
@@ -320,6 +327,7 @@ async def main():
 
 """
     )
+    # fmt: on
 
 
 if __name__ == "__main__":
