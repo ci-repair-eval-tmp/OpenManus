@@ -1,9 +1,15 @@
 import asyncio
 import os
 import sys
-print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-from app.agent.data_analysis import DataAnalysis
+
+
+_project_root = os.path.abspath(__file__)
+for _ in range(5):
+    _project_root = os.path.dirname(_project_root)
+print(_project_root)
+sys.path.append(_project_root)
+
+
 from app.agent.manus import Manus
 
 
@@ -14,7 +20,7 @@ async def main():
     # agent = DataAnalysis()
     agent = Manus()
     await agent.run(
-"""Requirement: Analyze the following data and generate a graphical data report in HTML format. The final product should be a data report.
+        """Requirement: Analyze the following data and generate a graphical data report in HTML format. The final product should be a data report.
 Table1: 用户基本信息
 Name,Age,Gender,Height(cm),Weight(kg),MeasureDate
 张三,45,男,170,98.6,2023-10-01
@@ -69,7 +75,9 @@ VisceralFat,High,10-14,Level
 VisceralFat,Very High,≥15,Level
 Sleep,Recommended,7-9,hours
 Steps,Active,≥10000,steps/day
-"""
+""",
     )
+
+
 if __name__ == "__main__":
     asyncio.run(main())

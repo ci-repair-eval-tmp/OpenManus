@@ -1,9 +1,15 @@
 import asyncio
 import os
 import sys
-print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-from app.agent.data_analysis import DataAnalysis
+
+
+_project_root = os.path.abspath(__file__)
+for _ in range(5):
+    _project_root = os.path.dirname(_project_root)
+print(_project_root)
+sys.path.append(_project_root)
+
+
 from app.agent.manus import Manus
 
 
@@ -14,7 +20,7 @@ async def main():
     # agent = DataAnalysis()
     agent = Manus()
     await agent.run(
-"""Requirement: Analyze the following data and generate a simple data report with some charts in HTML format.
+        """Requirement: Analyze the following data and generate a simple data report with some charts in HTML format.
 
 Table1: 学生基本信息
 Name,Age,Gender,Grade,Class,StudentID,EnrollmentDate,GuardianName,GuardianPhone,Address,PreviousSchool
@@ -76,7 +82,7 @@ Date,Weekday,StudyHours,HomeworkHours,ReadingMinutes,ScreenTime,PhysicalActivity
 2023-09-29,周五,4.5,1.6,45,1.4,1.2,出勤,89,7.8,5
 2023-09-30,周六,3.7,2.4,44,1.3,0.8,出勤,86,8.3,4
 
-"""
+""",
     )
 
 

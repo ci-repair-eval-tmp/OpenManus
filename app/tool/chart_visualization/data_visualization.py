@@ -76,7 +76,7 @@ Outputs: Charts (png/html)"""
 
     def load_chart_with_css(self, chart_path):
         # 读取 HTML 文件
-        with open(chart_path, 'r', encoding='utf-8') as f:
+        with open(chart_path, "r", encoding="utf-8") as f:
             html_content = f.read()
 
         # 在 <head> 里插入 CSS
@@ -101,7 +101,7 @@ Outputs: Charts (png/html)"""
         else:
             html_content = css + html_content
 
-        with open(chart_path, 'w', encoding='utf-8') as f:
+        with open(chart_path, "w", encoding="utf-8") as f:
             f.write(html_content)
 
     def success_output_template(self, result: list[dict[str, str]]) -> str:
@@ -109,7 +109,7 @@ Outputs: Charts (png/html)"""
         if len(result) == 0:
             return "Is EMPTY!"
         for item in result:
-            chart_path=item['chart_path']
+            chart_path = item["chart_path"]
             self.load_chart_with_css(chart_path)
             content += f"""## {item['title']}\nChart saved in: {item['chart_path']}"""
             if "insight_path" in item and item["insight_path"] and "insight_md" in item:
@@ -119,7 +119,10 @@ Outputs: Charts (png/html)"""
         return f"Chart Generated Successful!\n{content}"
 
     async def data_visualization(
-        self, json_info: list[dict[str, str]], output_type: str, language: str
+        self,
+        json_info: list[dict[str, str]],
+        output_type: str,
+        language: str,
     ) -> str:
         data_list = []
         csv_file_path = self.get_file_path(json_info, "csvFilePath")
@@ -136,7 +139,7 @@ Outputs: Charts (png/html)"""
                     ),
                     "dict_data": data_dict_list,
                     "chartTitle": item["chartTitle"],
-                }
+                },
             )
         tasks = [
             self.invoke_vmind(
@@ -162,22 +165,27 @@ Outputs: Charts (png/html)"""
                     {
                         **result,
                         "title": json_info[index]["chartTitle"],
-                    }
+                    },
                 )
         if len(error_list) > 0:
+            error_text = "\n".join(error_list)
             return {
-                "observation": f"# Error chart generated{'\n'.join(error_list)}\n{self.success_output_template(success_list)}",
+                "observation": f"# Error chart generated{error_text}\n{self.success_output_template(success_list)}",
                 "success": False,
             }
         else:
             return {"observation": f"{self.success_output_template(success_list)}"}
 
     async def add_insights(
-        self, json_info: list[dict[str, str]], output_type: str
+        self,
+        json_info: list[dict[str, str]],
+        output_type: str,
     ) -> str:
         data_list = []
         chart_file_path = self.get_file_path(
-            json_info, "chartPath", os.path.join(config.workspace_root, "visualization")
+            json_info,
+            "chartPath",
+            os.path.join(config.workspace_root, "visualization"),
         )
         for index, item in enumerate(json_info):
             if "insights_id" in item:
@@ -187,7 +195,7 @@ Outputs: Charts (png/html)"""
                             f".{output_type}", ""
                         ),
                         "insights_id": item["insights_id"],
-                    }
+                    },
                 )
         tasks = [
             self.invoke_vmind(
@@ -213,8 +221,9 @@ Outputs: Charts (png/html)"""
             else ""
         )
         if len(error_list) > 0:
+            error_text = "\n".join(error_list)
             return {
-                "observation": f"# Error in chart insights:{'\n'.join(error_list)}\n{success_template}",
+                "observation": f"# Error in chart insights:{error_text}\n{success_template}",
                 "success": False,
             }
         else:
