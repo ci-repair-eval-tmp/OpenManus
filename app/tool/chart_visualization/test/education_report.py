@@ -1,9 +1,23 @@
 import asyncio
 import os
 import sys
-print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
-from app.agent.data_analysis import DataAnalysis
+
+
+print(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        )
+    )
+)
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        )
+    )
+)
+
 from app.agent.manus import Manus
 
 
@@ -13,8 +27,7 @@ from app.agent.manus import Manus
 async def main():
     # agent = DataAnalysis()
     agent = Manus()
-    await agent.run(
-"""Requirement: Analyze the following data and generate a simple data report with some charts in HTML format.
+    prompt = """Requirement: Analyze the following data and generate a simple data report with some charts in HTML format.
 
 Table1: 学生基本信息
 Name,Age,Gender,Grade,Class,StudentID,EnrollmentDate,GuardianName,GuardianPhone,Address,PreviousSchool
@@ -77,7 +90,7 @@ Date,Weekday,StudyHours,HomeworkHours,ReadingMinutes,ScreenTime,PhysicalActivity
 2023-09-30,周六,3.7,2.4,44,1.3,0.8,出勤,86,8.3,4
 
 """
-    )
+    await agent.run(prompt)
 
 
 if __name__ == "__main__":
